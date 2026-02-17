@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Gunjan's Birthday 💖</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom, #ff7eb3, #ff758c);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      color: white;
+      text-align: center;
+    }
+
+    #gameArea { display: none; }
+
+    #basket {
+      position: absolute;
+      bottom: 20px;
+      font-size: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 28px;
+      top: -40px;
+    }
+
+    #levelBox {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      font-weight: bold;
+    }
+
+    #popup {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: white;
+      color: black;
+      padding: 20px;
+      border-radius: 15px;
+      text-align: center;
+      z-index: 1000;
+      width: 85%;
+      max-width: 320px;
+    }
+
+    #popup img { width: 100%; border-radius: 10px; }
+
+    button {
+      padding: 12px 22px;
+      background: #ff4d6d;
+      border: none;
+      color: white;
+      border-radius: 12px;
+      margin-top: 15px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    #finalScreen {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(to bottom,#ff758c,#ff7eb3);
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+      z-index: 2000;
+    }
+
+    .floatingHeart {
+      position: fixed;
+      bottom: -20px;
+      font-size: 24px;
+      animation: floatUp 4s linear infinite;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(-110vh); opacity: 0; }
+    }
+
+    /* 🎉 Confetti unchanged */
+    .confetti {
+      position: fixed;
+      width: 8px;
+      height: 14px;
+      top: -20px;
+      opacity: 0.9;
+      z-index: 1500;
+      animation: confettiFall 2.5s linear forwards;
+    }
+
+    @keyframes confettiFall {
+      to { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+    }
+
+    /* 🔥 SINGLE CENTER FIRECRACKER (LEVEL 10 ONLY) */
+    .firecracker-core {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      width: 8px;
+      height: 8px;
+      background: white;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 10px #fff, 0 0 25px #ff0, 0 0 45px #f00;
+      z-index: 3000;
+      animation: coreFlash 0.25s ease-out forwards;
+    }
+
+    @keyframes coreFlash {
+      from { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+      to   { transform: translate(-50%, -50%) scale(3); opacity: 0; }
+    }
+
+    .spark {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      pointer-events: none;
+      animation: sparkBurst 1.2s ease-out forwards;
+      z-index: 2500;
+    }
+
+    @keyframes sparkBurst {
+      from { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+      to   { transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) scale(0.2); opacity: 0; }
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>Gunjan’s Birthday 💖</h1>
+<button onclick="startGame()">Start Surprise 🎵</button>
+
+<audio id="bgMusic" src="photos/gunjan_song.mp3" loop></audio>
+
+<div id="gameArea">
+  <div id="basket">🧺</div>
+  <div id="levelBox">Level: 1 | Score: 0/5</div>
+</div>
+
+<div id="popup">
+  <img id="popupImage" src="photos/1.jpg">
+  <p id="memoryText"></p>
+  <button onclick="nextLevel()">Next Level 💕</button>
+</div>
+
+<div id="finalScreen">
+  <h1>Happy Birthday Baby 🎂💖</h1>
+  <h2 id="typingText"></h2>
+  <button onclick="location.reload()">Play Again 💞</button>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
